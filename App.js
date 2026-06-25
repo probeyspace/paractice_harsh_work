@@ -6,17 +6,20 @@ import { useState } from 'react';
 import { ScrollView } from 'react-native';
 import AppNavigator from './navigation/AppNavigator';
 import TabNavigation from './navigation/TabNavigation';
-
-export default function App() {
+import DrawerNavigation from './navigation/DrawerNavigation';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+export default function App() {  
 
 
 
   return (
 
 //  <AppNavigator/>
-    <Provider store={store}>
-       <TabNavigation/>
-    </Provider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <Provider store={store}>
+        <DrawerNavigation />
+      </Provider>
+    </GestureHandlerRootView>
 
  
 

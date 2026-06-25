@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     paddingTop: 40,
-    backgroundColor: "#fff",
+    backgroundColor: "#3a3434",
   },
 
   profileImage: {

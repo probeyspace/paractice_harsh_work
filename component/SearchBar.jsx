@@ -11,24 +11,24 @@ export default function SearchBar() {
         marginTop: 10,
       }}
     >
-    <TextInput
-  placeholder="Search food..."
-  value={search}
-  onChangeText={setSearch}
-  style={{
-    backgroundColor: "#bebbc2",
-    padding: 12,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: "white",
-  }}
-/>
+      <TextInput
+        placeholder="Search food..."
+        value={search}
+        onChangeText={setSearch}
+        style={{
+          backgroundColor: "#bebbc2",
+          padding: 12,
+          borderRadius: 10,
+          borderWidth: 1,
+          borderColor: "white",
+        }}
+      />
 
-<View>
-      <Text style={{ marginTop: 10 }}>
-        You typed: {search}
-      </Text>
-</View>
+      <View>
+        <Text style={{ marginTop: 10 }}>
+          You typed: {search}
+        </Text>
+      </View>
     </View>
   );
 }

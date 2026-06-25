@@ -10,6 +10,7 @@ const categorySlice = createSlice({
   reducers: {
     selectCategory: (state, action) => {
       state.selectedCategory = action.payload;
+      
     },
   },
 });

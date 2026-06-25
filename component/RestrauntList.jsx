@@ -6,6 +6,7 @@ import {
   Image,
   Pressable,
 } from "react-native";
+import { useSelector } from "react-redux";
 const restaurants = [
   {
     id: "1",
@@ -41,6 +42,21 @@ const restaurants = [
 
 
 export default function RestaurantList() {
+  const selcted=useSelector(
+    (state)=>state.category.selectedCategory
+  )
+ 
+
+  const filtered=restaurants.filter((data )=>{
+ if(selcted){
+  return selcted==data.category
+ }
+ else{
+  return restaurants
+ }
+  })
+
+
     return (
   <View style={{ marginTop: 20 }}>
     <Text
@@ -55,7 +71,7 @@ export default function RestaurantList() {
     </Text>
 
     <FlatList
-      data={restaurants}
+      data={filtered}
       keyExtractor={(item) => item.id}
         scrollEnabled={false}
       renderItem={({ item }) => (
@@ -70,7 +86,7 @@ export default function RestaurantList() {
           }}
         >
           <Image
-            source={{ uri: item.image }}
+            source={{ uri:item.image }}
             style={{
               width: "100%",
               height: 180,

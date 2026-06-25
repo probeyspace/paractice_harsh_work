@@ -17,7 +17,7 @@ const AppNavigator = () => {
 
         <Stack.Screen
           name="Profile"
-          component={Profile}al
+          component={Profile}
         />
 
       </Stack.Navigator>
