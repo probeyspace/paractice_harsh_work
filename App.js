@@ -17,7 +17,7 @@ export default function App() {
 //  <AppNavigator/>
     <GestureHandlerRootView style={{ flex: 1 }}>
       <Provider store={store}>
-        <DrawerNavigation />
+       <AppNavigator/>
       </Provider>
     </GestureHandlerRootView>
 

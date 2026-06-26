@@ -1,13 +1,23 @@
 import { View, Text, FlatList, Pressable, Image } from "react-native";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { selectCategory } from "../redux/categorySlice";
+import { addNum, selectCategory } from "../redux/categorySlice";
+
+import { useNavigation } from "@react-navigation/native";
+import { Button } from "react-native-web";
+
+
 export default function Categories() {
     // const [selectedCategory, setSelectedCategory] = useState("");
+    const navigation = useNavigation();
     const dispatch = useDispatch();
     const selectedCategory = useSelector(
         (state) => state.category.selectedCategory
     );
+    const numbe = useSelector(
+        (state) => state.category.number
+    )
+
     const categories = [
         {
             id: "1",
@@ -41,7 +51,7 @@ export default function Categories() {
         },
     ];
 
-  
+
 
     return (
         <View style={{ marginTop: 20 }}>
@@ -96,6 +106,32 @@ export default function Categories() {
                 )}
             />
 
+            <Pressable
+                onPress={() =>
+                    navigation.navigate("OrderDetails", {
+                        category: selectedCategory,
+                    })
+                }
+                style={{
+                    backgroundColor: "tomato",
+                    marginHorizontal: 20,
+                    marginTop: 20,
+                    padding: 15,
+                    borderRadius: 10,
+                    alignItems: "center",
+                }}
+            >
+                <Text
+                    style={{
+                        color: "white",
+                        fontWeight: "bold",
+                        fontSize: 18,
+                    }}
+                >
+                    Order Now
+                </Text>
+            </Pressable>
+
             <Text
                 style={{
                     marginTop: 15,
@@ -103,8 +139,22 @@ export default function Categories() {
                     fontSize: 16,
                 }}
             >
+
                 Selected: {selectedCategory}
             </Text>
+            {/* <Pressable
+                onPress={() => dispatch(addNum())}
+            >
+                <Text>
+                 AddToList 
+                </Text>
+            </Pressable>
+
+            <Text>
+                count:{numbe}
+            </Text> */}
+
+
         </View>
     );
 }
